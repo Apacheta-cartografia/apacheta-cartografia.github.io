@@ -6,6 +6,8 @@
 <title>Apacheta Cartografía — Consultoría territorial</title>
 <meta name="description" content="Análisis territoriales, socioeconómicos y socioambientales, y cartografía profesional. Mendoza, Argentina.">
 <meta name="theme-color" content="#16201D">
+<link rel="alternate" hreflang="es" href="https://apacheta-cartografia.github.io/">
+<link rel="alternate" hreflang="pt" href="https://apacheta-cartografia.github.io/pt.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap">
 <style>
@@ -165,8 +167,10 @@ footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)
       <a href="#territorio">Territorio en datos</a>
       <a href="#a-medida">A medida</a>
       <a href="#mapas">Mapas impresos</a>
+      <a href="#tesis">Mapas para tesis</a>
       <a href="#equipo">Quiénes somos</a>
       <a class="btn" href="#contacto">Contacto</a>
+      <a href="pt.html" lang="pt" hreflang="pt" title="Versão em português">PT</a>
     </nav>
   </div>
 </header>
@@ -383,6 +387,24 @@ footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)
   </div>
 </section>
 
+<section id="tesis" class="bloque blanco">
+  <div class="cont">
+    <div class="encabezado">
+      <p class="kicker">Para tesis, artículos e informes</p>
+      <h2 class="titulo">Mapas para tu tesis</h2>
+      <p class="bajada">El mapa de localización del área de estudio y los mapas temáticos de tu trabajo, con calidad de publicación. Vos te concentrás en escribir; nosotros resolvemos la cartografía.</p>
+    </div>
+    <div class="grilla">
+      <article><h3>Qué hacemos</h3><p>Mapa de localización del área de estudio, mapas temáticos con tus datos o con datos censales y oficiales, y figuras para artículos, ponencias e informes.</p></article>
+      <article><h3>Listos para entregar</h3><p>Norte, escala, referencias, sistema de coordenadas y fuentes citadas. Imagen en alta resolución y PDF, con el formato que pida tu universidad o la revista.</p></article>
+      <article><h3>Cómo trabajamos</h3><p>Nos mandás el área, el tema y los requisitos. Te respondemos con presupuesto y plazo. El mapa incluye dos rondas de ajustes.</p></article>
+    </div>
+    <div class="acciones" style="margin-top:28px">
+      <a class="btn btn-primario" id="pedir-tesis" href="#contacto">Pedir presupuesto</a>
+    </div>
+  </div>
+</section>
+
 <section id="metodo" class="bloque oscuro">
   <div class="cont">
     <div class="encabezado">
@@ -442,6 +464,7 @@ footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)
             <option>Análisis socioambiental</option>
             <option>Cartografía</option>
             <option>Mapa a medida</option>
+            <option>Mapa para tesis o artículo</option>
             <option>Compra de mapa impreso</option>
             <option>Capacitación</option>
             <option>Otro</option>
@@ -483,6 +506,12 @@ document.querySelectorAll('.producto').forEach(function (p) {
     document.getElementById('tipo').value = 'Compra de mapa impreso';
     document.getElementById('mensaje').value = 'Quiero comprar el mapa ' + p.dataset.mapa + ' 1:50.000 — formato: ' + formato + '.';
   });
+});
+
+// "Pedir presupuesto" de mapas para tesis precarga la consulta
+document.getElementById('pedir-tesis').addEventListener('click', function () {
+  document.getElementById('tipo').value = 'Mapa para tesis o artículo';
+  document.getElementById('mensaje').value = 'Necesito un mapa para mi tesis o artículo.\nTema y área de estudio: \nRequisitos (tamaño, formato, normas): \nFecha de entrega: ';
 });
 
 // El formulario arma un correo listo para enviar

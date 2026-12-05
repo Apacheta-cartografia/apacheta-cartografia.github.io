@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apacheta Cartografía — Mapas para TCC, dissertação e tese</title>
+<meta name="description" content="Mapas de localização da área de estudo e mapas temáticos para TCC, dissertação, tese e artigos. Cartografia profissional e análise territorial.">
+<meta name="theme-color" content="#16201D">
+<link rel="alternate" hreflang="es" href="https://apacheta-cartografia.github.io/">
+<link rel="alternate" hreflang="pt" href="https://apacheta-cartografia.github.io/pt.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+:root{--tinta:#16201D;--texto:#3B4440;--gris:#4A524E;--linea:#DCDDD8;--fondo:#F6F6F3;--acento:#9A3F1C;--claro:#E3A383;--suave:#C8D0CC}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
+h1,h2,h3,.marca strong{font-family:Inter,sans-serif;font-weight:700}
+a{color:var(--acento)}
+.cont{max-width:1240px;margin:0 auto;padding:0 28px}
+section{scroll-margin-top:72px}
+.kicker{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--acento)}
+.titulo{margin:0;font-size:clamp(30px,3.6vw,42px);line-height:1.1;letter-spacing:-.015em}
+.bajada{margin:0;font-size:17px;line-height:1.6;color:var(--texto);max-width:46rem}
+.encabezado{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.bloque{padding:88px 0}
+.blanco{background:#FFFFFF;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.oscuro{background:var(--tinta);color:#FFFFFF}
+.oscuro .kicker{color:var(--claro)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:14px 26px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primario{background:var(--acento);color:#FFFFFF}
+.btn-primario:hover{background:#7E3216}
+.btn-borde{border-color:#8A968F;color:#FFFFFF}
+.btn-oscuro{border-color:var(--tinta);color:var(--tinta);background:transparent}
+
+/* Encabezado */
+header.barra{position:sticky;top:0;z-index:50;background:#FFFFFF;border-bottom:1px solid var(--linea)}
+.barra .cont{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-top:12px;padding-bottom:12px}
+.marca{text-decoration:none;color:var(--tinta);font-size:21px;display:flex;gap:8px;align-items:baseline}
+.marca span{color:var(--gris)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-size:14px;font-weight:500}
+nav a{color:var(--tinta);text-decoration:none;padding:10px 0}
+nav a.btn{padding:10px 20px;min-height:40px;background:var(--tinta);color:#FFFFFF}
+
+/* Portada */
+.portada .cont{display:flex;flex-wrap:wrap;gap:48px 72px;align-items:flex-end;padding-top:96px;padding-bottom:88px}
+.portada-texto{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.portada h1{margin:0;font-size:clamp(36px,5vw,60px);line-height:1.06;letter-spacing:-.02em}
+.portada p.bajada{color:var(--suave);font-size:18px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.lineas{flex:1 1 320px;min-width:0;list-style:none;margin:0;padding:0;border-top:1px solid #3A4743}
+.lineas li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #3A4743;font-size:16px}
+.lineas b{font-family:Inter,sans-serif;color:var(--claro);width:28px}
+
+/* Visor */
+.visor-marco{border:1px solid #C9CBC4;border-radius:10px;overflow:hidden;background:#E9EBE6;height:640px}
+.visor-marco iframe{display:block;width:100%;height:100%;border:0}
+.visor-pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:14px;font-size:14px;color:var(--gris)}
+.visor-pie a{font-weight:600}
+
+/* Servicios */
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea)}
+.grilla article{background:#FFFFFF;padding:30px;display:flex;flex-direction:column;gap:12px}
+.grilla h3{margin:0;font-size:20px}
+.grilla p{margin:0;font-size:15px;line-height:1.6;color:var(--texto)}
+
+/* Armá tu mapa */
+.arma .cont{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:flex-start}
+.arma-texto{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.arma .bajada{color:var(--suave)}
+.arma-col{flex:1 1 240px;min-width:0;border-top:1px solid var(--claro);padding-top:18px}
+.arma-col h3{margin:0 0 10px;font-size:18px}
+.arma-col ul{margin:0;padding-left:18px;color:var(--suave);font-size:15px;line-height:1.7}
+.arma-pie{margin:0;font-size:14px;color:var(--suave)}
+
+/* Mapas impresos */
+.productos{display:flex;flex-direction:column;gap:28px}
+.producto-img img{display:block;max-width:100%;box-shadow:0 10px 30px rgba(22,32,29,.18);border:1px solid #C9CBC4;background:#fff}
+.producto{display:flex;flex-wrap:wrap;background:#FFFFFF;border:1px solid #C9CBC4;border-radius:10px;overflow:hidden}
+.producto-img{flex:1 1 360px;min-height:420px;background:#E9EBE6;display:flex;align-items:center;justify-content:center;padding:32px}
+.lamina{width:220px;height:312px;background:#FFFFFF;border:1px solid #C9CBC4;box-shadow:0 10px 30px rgba(22,32,29,.14);display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.lamina strong{font-family:Inter,sans-serif;font-size:15px}
+.lamina em{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6A716B;text-align:center}
+.lamina small{display:flex;justify-content:space-between;font-size:10px;color:var(--gris)}
+.producto-info{flex:1 1 420px;min-width:0;padding:36px;display:flex;flex-direction:column;gap:18px}
+.producto-info h3{margin:0;font-size:28px;line-height:1.15}
+.producto-info p{margin:0;font-size:15px;line-height:1.6;color:var(--texto)}
+dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:14px}
+dt{color:var(--gris)}dd{margin:2px 0 0;font-weight:600}
+.formatos{display:flex;flex-wrap:wrap;gap:8px}
+.formatos button{min-height:44px;padding:10px 16px;border-radius:6px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #A9ABA3;background:#FFFFFF;color:var(--tinta)}
+.formatos button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#FFFFFF}
+.compra{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-top:20px;border-top:1px solid var(--linea)}
+.precio{font-family:Inter,sans-serif;font-weight:700;font-size:26px}
+.precio-consulta{font-size:16px;font-weight:600;color:var(--texto)}
+.redes{display:flex;flex-wrap:wrap;gap:8px 18px}
+.redes a{color:inherit;font-weight:600}
+
+/* Metodología */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.pasos div{border-top:1px solid var(--claro);padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.pasos b{font-family:Inter,sans-serif;color:var(--claro);font-size:14px}
+.pasos h3{margin:0;font-size:19px}
+.pasos p{margin:0;font-size:15px;line-height:1.6;color:var(--suave)}
+
+/* Equipo */
+.equipo-intro{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;margin-bottom:36px}
+.equipo-intro>*{flex:1 1 420px;min-width:0}
+.disciplinas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:36px}
+.disciplinas>div{border-top:3px solid var(--acento);padding-top:16px}
+.disciplinas h3{margin:0 0 8px;font-size:19px}
+.disciplinas p{margin:0;font-size:15px;line-height:1.6;color:var(--texto)}
+.equipo-nota{margin:32px 0 0;font-size:17px;line-height:1.6;color:var(--texto);max-width:46rem}
+.equipo-nota a{font-weight:600}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.tarjetas article{background:#FFFFFF;border:1px solid var(--linea);border-radius:10px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.tarjetas h3{margin:0;font-size:19px}
+.tarjetas .rol{margin:0;font-size:13px;font-weight:600;color:var(--acento)}
+.tarjetas p{margin:0;font-size:14px;line-height:1.6;color:var(--texto)}
+
+/* Contacto */
+.contacto .cont{display:flex;flex-wrap:wrap;gap:48px}
+.contacto-datos{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.contacto-datos ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--texto)}
+form{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.fila{display:flex;flex-wrap:wrap;gap:16px}
+.fila label{flex:1 1 200px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;padding:13px 14px;border:1px solid #A9ABA3;border-radius:6px;background:var(--fondo);color:var(--tinta)}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acento);outline-offset:1px}
+.aviso{margin:0;font-size:14px;color:var(--texto)}
+
+footer{background:var(--tinta);color:var(--suave);font-size:13px}
+footer .cont{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;padding-top:36px;padding-bottom:36px}
+footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)}
+
+@media (max-width:760px){
+  .bloque{padding:64px 0}
+  .portada .cont{padding-top:64px;padding-bottom:64px}
+  .visor-marco{height:560px}
+  .producto-img{min-height:0;padding:20px}
+  nav{gap:2px 16px}
+}
+.medida .comparar{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-bottom:32px}
+.medida .caja{border:1px solid var(--linea);border-radius:10px;padding:28px;background:#FFFFFF}
+.medida .caja.destacada{border:2px solid var(--acento)}
+.medida .caja h3{margin:0 0 6px;font-size:20px}
+.medida .caja .sub{margin:0 0 14px;font-size:14px;color:var(--gris)}
+.medida .caja ul{margin:0;padding-left:18px;font-size:15px;line-height:1.75;color:var(--texto)}
+.medida .cierre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:26px 28px;border-radius:10px;background:var(--tinta);color:#FFFFFF}
+.medida .cierre p{margin:0;font-size:18px;line-height:1.5;max-width:46rem}
+.arma-pie a{color:var(--claro);font-weight:600}
+.aporte{margin:0;font-size:14px;color:var(--gris)}
+.aporte a{font-weight:600}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="cont">
+    <a class="marca" href="#inicio"><strong>Apacheta</strong><span>Cartografía</span></a>
+    <nav aria-label="Principal">
+      <a href="#tcc">Mapas para TCC e tese</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#ferramentas">Ferramentas gratuitas</a>
+      <a href="#equipe">Quem somos</a>
+      <a class="btn" href="#contato">Contato</a>
+      <a href="index.html" lang="es" hreflang="es" title="Versión en español">ES</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="inicio" class="portada oscuro">
+  <div class="cont">
+    <div class="portada-texto">
+      <p class="kicker">Cartografia e análise territorial · América do Sul</p>
+      <h1>Mapas com qualidade de publicação para o seu trabalho acadêmico.</h1>
+      <p class="bajada">Somos uma equipe de geógrafos, sociólogos e programadores. Fazemos o mapa de localização da área de estudo e os mapas temáticos do seu TCC, dissertação, tese ou artigo, prontos para entregar.</p>
+      <div class="acciones">
+        <a class="btn btn-primario" href="#contato" data-pedido="tcc">Pedir orçamento</a>
+        <a class="btn btn-borde" href="#tcc">Como funciona</a>
+      </div>
+    </div>
+    <ul class="lineas">
+      <li><b>01</b>Mapa de localização da área de estudo</li>
+      <li><b>02</b>Mapas temáticos com dados do IBGE e outras fontes oficiais</li>
+      <li><b>03</b>Figuras para artigos, banners e relatórios</li>
+      <li><b>04</b>Análise espacial e territorial</li>
+    </ul>
+  </div>
+</section>
+
+<section id="tcc" class="bloque blanco">
+  <div class="cont">
+    <div class="encabezado">
+      <p class="kicker">TCC · Dissertação · Tese · Artigo</p>
+      <h2 class="titulo">Mapas para o seu trabalho</h2>
+      <p class="bajada">Você se concentra na escrita; nós resolvemos a cartografia.</p>
+    </div>
+    <div class="grilla">
+      <article><h3>O que fazemos</h3><p>Mapa de localização da área de estudo, mapas temáticos com os seus dados ou com dados censitários e oficiais, e figuras para artigos, apresentações e relatórios.</p></article>
+      <article><h3>Pronto para entregar</h3><p>Norte, escala, legenda, sistema de coordenadas e fontes citadas. Imagem em alta resolução e PDF, no formato exigido pela sua universidade ou pela revista.</p></article>
+      <article><h3>Como trabalhamos</h3><p>Você envia a área, o tema e as exigências. Respondemos com orçamento e prazo. Cada mapa inclui duas rodadas de ajustes. Atendemos em português.</p></article>
+    </div>
+    <div class="acciones" style="margin-top:28px">
+      <a class="btn btn-primario" href="#contato" data-pedido="tcc">Pedir orçamento</a>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="bloque">
+  <div class="cont">
+    <div class="encabezado">
+      <p class="kicker">Serviços</p>
+      <h2 class="titulo">Mais do que análise espacial</h2>
+      <p class="bajada">Integramos a dimensão espacial com a econômica, a social e a ambiental. Trabalhamos por projeto ou como assessoria técnica contínua.</p>
+    </div>
+    <div class="grilla">
+      <article><h3>Análise territorial e espacial</h3><p>Mudança de uso do solo, sensoriamento remoto, modelos de elevação, acessibilidade e indicadores territoriais com séries temporais.</p></article>
+      <article><h3>Análises socioeconômicas</h3><p>Estudos de circuitos produtivos, mercado de terras, atividade econômica e condições de vida a partir de censos, pesquisas e trabalho de campo.</p></article>
+      <article><h3>Análises socioambientais</h3><p>Diagnósticos de conflitos e riscos, uso da água, expansão urbana sobre áreas agrícolas e linhas de base ambientais.</p></article>
+      <article><h3>Cartografia profissional</h3><p>Mapas temáticos para relatórios e publicações, e cartografia topográfica de montanha pronta para imprimir.</p></article>
+      <article><h3>Visualizadores e dados geográficos</h3><p>Mapas web, bancos de dados espaciais e automação de processos com PyQGIS, GDAL e PostGIS.</p></article>
+      <article><h3>Capacitação</h3><p>Cursos de SIG e QGIS sob medida para equipes técnicas de órgãos públicos e organizações.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ferramentas" class="bloque blanco">
+  <div class="cont">
+    <div class="encabezado">
+      <p class="kicker">Ferramentas gratuitas</p>
+      <h2 class="titulo">Experimente o que desenvolvemos</h2>
+      <p class="bajada">Ferramentas abertas, mantidas com colaborações. Por enquanto, a interface está em espanhol.</p>
+    </div>
+    <div class="grilla">
+      <article><h3>Monte seu mapa</h3><p>Escolha o lugar, o mapa base e as camadas, e baixe um PDF com norte, escala e legenda.</p><p><a href="mapa.html">Abrir a ferramenta ↗</a></p></article>
+      <article><h3>Visualizador territorial</h3><p>Projetos em camadas sobre imagem de satélite e mapa topográfico, com localização e uso sem conexão.</p><p><a href="visor.html">Abrir o visualizador ↗</a></p></article>
+      <article><h3>Para um resultado preciso</h3><p>As ferramentas usam dados abertos e escala aproximada. Para um trabalho acadêmico ou profissional, um mapa feito pela equipe garante dados verificados, escala exata e o formato certo.</p><p><a href="#contato" data-pedido="tcc">Falar com a equipe</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="equipe" class="bloque">
+  <div class="cont">
+    <div class="equipo-intro" style="margin-bottom:0">
+      <div class="encabezado" style="margin:0">
+        <p class="kicker">Quem somos</p>
+        <h2 class="titulo">Uma equipe interdisciplinar</h2>
+      </div>
+      <p class="bajada">Somos uma consultoria jovem de geógrafos, sociólogos e programadores, com base em Mendoza, Argentina. Combinamos a análise espacial com o olhar social e o desenvolvimento de ferramentas.</p>
+    </div>
+    <div class="disciplinas">
+      <div><h3>Geografia e SIG</h3><p>Análise espacial, cartografia, sensoriamento remoto e levantamento de campo.</p></div>
+      <div><h3>Sociologia</h3><p>Entrevistas, questionários, dados censitários e mapeamento participativo.</p></div>
+      <div><h3>Programação</h3><p>Mapas web, bancos de dados geográficos e ferramentas sob medida.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="bloque blanco contacto">
+  <div class="cont">
+    <div class="contacto-datos">
+      <p class="kicker">Contato</p>
+      <h2 class="titulo">Peça seu orçamento</h2>
+      <p class="bajada">Conte o tema, a área de estudo e o prazo. Respondemos por e-mail, em português.</p>
+      <ul>
+        <li><a href="mailto:apachetacartografia@gmail.com">apachetacartografia@gmail.com</a></li>
+        <li>Mendoza, Argentina</li>
+        <li class="redes"><a href="https://www.instagram.com/apachetacartografia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596808349403" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@apachetacartografia" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+    </div>
+    <form id="form-contacto">
+      <div class="fila">
+        <label>Nome<input name="nombre" type="text" required></label>
+        <label>Universidade ou instituição<input name="organizacion" type="text"></label>
+      </div>
+      <div class="fila">
+        <label>E-mail<input name="email" type="email" required></label>
+        <label>Tipo de pedido
+          <select name="tipo" id="tipo">
+            <option>Mapa para TCC, dissertação ou tese</option>
+            <option>Mapa para artigo ou relatório</option>
+            <option>Análise territorial ou espacial</option>
+            <option>Capacitação em QGIS</option>
+            <option>Outro</option>
+          </select>
+        </label>
+      </div>
+      <label>Mensagem<textarea name="mensaje" id="mensaje" rows="5" required></textarea></label>
+      <button class="btn btn-primario" type="submit" style="align-self:flex-start">Enviar pedido</button>
+      <p class="aviso" id="aviso" hidden>Seu aplicativo de e-mail foi aberto com a mensagem pronta para enviar.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cont">
+    <span class="marca"><strong>Apacheta</strong><span>Cartografía</span></span>
+    <span class="redes"><a href="https://www.instagram.com/apachetacartografia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596808349403" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@apachetacartografia" target="_blank" rel="noopener">YouTube</a></span>
+    <span>Cartografia e análise territorial · Mendoza, Argentina · © 2026</span>
+  </div>
+</footer>
+
+<script>
+var CORREO = 'apachetacartografia@gmail.com';
+document.querySelectorAll('[data-pedido="tcc"]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    document.getElementById('tipo').value = 'Mapa para TCC, dissertação ou tese';
+    var m = document.getElementById('mensaje');
+    if (!m.value) m.value = 'Tema e área de estudo: \nExigências (tamanho, formato, normas): \nPrazo de entrega: ';
+  });
+});
+document.getElementById('form-contacto').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var corpo = 'Nome: ' + f.nombre.value + '\nInstituição: ' + f.organizacion.value +
+    '\nE-mail: ' + f.email.value + '\n\n' + f.mensaje.value;
+  location.href = 'mailto:' + CORREO + '?subject=' + encodeURIComponent('Pedido: ' + f.tipo.value) +
+    '&body=' + encodeURIComponent(corpo);
+  document.getElementById('aviso').hidden = false;
+});
+</script>
+<!-- Estatísticas de visitas: Cloudflare Web Analytics (sem cookies) -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "91a02567f6fb489897042f0991a3ba9a"}'></script>
+</body>
+</html>
