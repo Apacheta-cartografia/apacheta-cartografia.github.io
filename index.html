@@ -90,6 +90,9 @@ dt{color:var(--gris)}dd{margin:2px 0 0;font-weight:600}
 .formatos button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#FFFFFF}
 .compra{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-top:20px;border-top:1px solid var(--linea)}
 .precio{font-family:Inter,sans-serif;font-weight:700;font-size:26px}
+.precio-consulta{font-size:16px;font-weight:600;color:var(--texto)}
+.redes{display:flex;flex-wrap:wrap;gap:8px 18px}
+.redes a{color:inherit;font-weight:600}
 
 /* Metodología */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
@@ -337,8 +340,8 @@ footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)
         <dl>
           <div><dt>Formato</dt><dd>A3 vertical</dd></div>
           <div><dt>Escala</dt><dd>1:50.000</dd></div>
-          <div><dt>Papel</dt><dd>[Tipo de papel]</dd></div>
-          <div><dt>Envío</dt><dd>[Zonas de envío]</dd></div>
+          <div><dt>Impresión</dt><dd>A pedido</dd></div>
+          <div><dt>Envío</dt><dd>A coordinar, desde Mendoza</dd></div>
         </dl>
         <div class="formatos" role="group" aria-label="Formato">
           <button type="button" aria-pressed="true" data-formato="Impreso A3">Impreso A3</button>
@@ -346,8 +349,8 @@ footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)
           <button type="button" aria-pressed="false" data-formato="PDF digital">PDF digital</button>
         </div>
         <div class="compra">
-          <span class="precio">[Precio]</span>
-          <a class="btn btn-primario comprar" href="#contacto">Comprar mapa</a>
+          <span class="precio precio-consulta">Precio según formato y envío</span>
+          <a class="btn btn-primario comprar" href="#contacto">Consultar precio</a>
         </div>
       </div>
     </article>
@@ -362,8 +365,8 @@ footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)
         <dl>
           <div><dt>Formato</dt><dd>A3 horizontal</dd></div>
           <div><dt>Escala</dt><dd>1:50.000</dd></div>
-          <div><dt>Papel</dt><dd>[Tipo de papel]</dd></div>
-          <div><dt>Envío</dt><dd>[Zonas de envío]</dd></div>
+          <div><dt>Impresión</dt><dd>A pedido</dd></div>
+          <div><dt>Envío</dt><dd>A coordinar, desde Mendoza</dd></div>
         </dl>
         <div class="formatos" role="group" aria-label="Formato">
           <button type="button" aria-pressed="true" data-formato="Impreso A3">Impreso A3</button>
@@ -371,8 +374,8 @@ footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)
           <button type="button" aria-pressed="false" data-formato="PDF digital">PDF digital</button>
         </div>
         <div class="compra">
-          <span class="precio">[Precio]</span>
-          <a class="btn btn-primario comprar" href="#contacto">Comprar mapa</a>
+          <span class="precio precio-consulta">Precio según formato y envío</span>
+          <a class="btn btn-primario comprar" href="#contacto">Consultar precio</a>
         </div>
       </div>
     </article>
@@ -422,6 +425,7 @@ footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)
       <ul>
         <li><a id="mail" href="mailto:apachetacartografia@gmail.com">apachetacartografia@gmail.com</a></li>
         <li>Mendoza, Argentina</li>
+        <li class="redes"><a href="https://www.instagram.com/apachetacartografia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596808349403" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@apachetacartografia" target="_blank" rel="noopener">YouTube</a></li>
       </ul>
     </div>
     <form id="form-contacto">
@@ -455,6 +459,7 @@ footer .marca{color:#FFFFFF;font-size:17px}footer .marca span{color:var(--suave)
 <footer>
   <div class="cont">
     <span class="marca"><strong>Apacheta</strong><span>Cartografía</span></span>
+    <span class="redes"><a href="https://www.instagram.com/apachetacartografia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596808349403" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/@apachetacartografia" target="_blank" rel="noopener">YouTube</a></span>
     <span>Consultoría territorial · Mendoza, Argentina · © 2026</span>
   </div>
 </footer>
