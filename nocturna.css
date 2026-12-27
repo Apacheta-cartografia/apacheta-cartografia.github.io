@@ -1,0 +1,53 @@
+/* Carta nocturna para las herramientas. Se carga después de los estilos de cada página.
+   La hoja del mapa (#hoja) queda en papel: es lo que sale impreso. */
+:root{color-scheme:dark;--tinta:#FFFFFF;--texto:#D3DFD8;--gris:#A9C2B3;--linea:#355546;--fondo:#0E1914;--acento:#78E1EB;--claro:#78E1EB;--suave:#D3DFD8;--panel-n:#14231C;--medio:#264235;--negro:#0A120E}
+body{background:var(--fondo);color:var(--texto)}
+#panel,.panel,.generar,.puerta-caja,.vista-caja,.ficha,body .ver-mapa,.toggle-panel,.filtro,.asistente,.asistente-sugerencias button,.cerrar-panel,body .cerrar-panel,header:not(.marca):not(.barra),.pie{background:var(--panel-n);color:var(--texto);border-color:var(--linea)}
+h1,h2,h3,h4,.marca-nombre,.item-titulo,b,strong{color:#fff}
+.marca-nombre{display:block;width:150px;height:47px;background:url(img/logo.svg) left center/contain no-repeat;filter:brightness(0) invert(1);font-size:0!important;overflow:hidden}
+input,select,textarea,#resultados button,.linkbox,canvas.disp{background:var(--fondo)!important;color:#fff!important;border-color:#6F8F7F!important}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--acento)}
+canvas.disp{background:#fff!important}
+button{color:#fff}
+.btn,.btn-primario,.boton.primario,.generar .btn,.colabora-acc .btn:not(.btn-borde),.asistente-form button,.asistente-abrir,body .ver-mapa button,body .off-panel .principal{background:var(--acento)!important;border-color:var(--acento)!important;color:var(--negro)!important}
+.btn-borde,.boton:not(.primario),.colabora-acc .btn-borde,#lista-propios button,.toggle-panel{background:transparent!important;border-color:#96B2A0!important;color:#fff!important}
+.toggle-panel{background:var(--panel-n)!important}
+.btn-borde[aria-pressed=true]{background:var(--acento)!important;border-color:var(--acento)!important;color:var(--negro)!important}
+.paso h2 b{background:var(--medio);color:#fff}
+.etiqueta:not(.leaflet-tooltip),.chip{background:var(--medio);color:#fff}
+.item:hover,.lista li.abierto,.item[aria-current=true]{background:var(--medio)}
+.explica,.pro-caja,.colabora,.mensaje,.gracias,body .cafecito,.ayuda[style*=background],body .off-app{background:var(--medio)!important;color:var(--texto)!important;border-color:var(--linea)!important}
+body .cafecito{background:var(--fondo)!important}body .cafecito a{color:var(--acento)}
+.pro-caja ul{color:var(--texto)}
+.ficha td,.tabla td,.mc-lista li{border-color:var(--linea)}
+.leyenda{background:var(--panel-n);color:var(--texto)}
+.filtro .punto,.item .punto{box-shadow:0 0 0 2px #fff}
+.cargando,.aviso-marco{background:var(--negro);color:#fff}
+#mapa-wrap{background:var(--fondo)}.vista-img{background:var(--fondo)}#mapa{background-color:#182A22}
+.asistente-modo,.asistente-cerrar,.asistente-nota,.msj-espera,.msj-fuente,.ficha-cerrar{color:var(--gris);border-color:var(--linea)}
+.asistente-cab,.asistente-form{border-color:var(--linea)}
+.msj-bot{background:var(--medio);color:#fff}.msj-yo{background:var(--acento);color:var(--negro)}
+/* controles del mapa */
+.leaflet-bar a,body .ubi-ctrl a,body .off-ctrl a,.leaflet-control-layers{background:var(--panel-n);color:#fff;border-color:var(--linea)}
+.leaflet-bar a:hover,body .ubi-ctrl a:hover,body .off-ctrl a:hover{background:var(--medio);color:#fff}
+.leaflet-bar a.leaflet-disabled{background:var(--fondo);color:#6F8F7F}
+.leaflet-control-layers-toggle{filter:invert(1)}
+body .ubi-ctrl a.activo,body .off-ctrl a.hay{color:var(--acento)}body .ubi-ctrl a.siguiendo{background:var(--acento);color:var(--negro)}
+.leaflet-container .leaflet-control-attribution,.coords{background:#14231Ce0;color:var(--texto)}.leaflet-container .leaflet-control-attribution a{color:var(--acento)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel-n);color:var(--texto)}.leaflet-container a.leaflet-popup-close-button{color:#fff}
+.etiqueta.leaflet-tooltip,.leaflet-tooltip.etq{background:#14231Ce8;color:#fff}
+.leaflet-control-scale-line{background:#14231Ccc;color:#fff;border-color:#fff;text-shadow:none}
+body .off-panel{background:var(--panel-n);color:var(--texto)}body .off-panel h3{color:#fff}body .off-panel .chico,body .off-panel .cerrar{color:var(--gris)}
+body .off-panel .secundario,body .off-lista button{color:var(--acento)}body .off-barra{background:var(--medio)}body .off-barra i{background:var(--acento)}body .off-lista li{border-color:var(--linea)}
+/* la hoja impresa no cambia */
+#hoja{color-scheme:light;--tinta:#16201D;--texto:#3B4440;--gris:#5A625E;--linea:#DCDDD8;--fondo:#F6F6F3;--acento:#9A3F1C;--claro:#E3A383;color:#16201D}
+#hoja b,#hoja strong{color:inherit}#hoja #mapa{background-color:#E3E5E0}
+/* privacidad */
+main h1,main h2{color:#fff}footer{background:#F6F3EE;color:#3B4440}
+[hidden]{display:none!important}
+a[style*="9A3F1C"],a[style*="9a3f1c"]{color:var(--acento)!important}
+.generar p{color:var(--gris)!important}
+body .asistente-form input:focus,input:focus,select:focus,textarea:focus{outline-color:var(--acento)}
+main.cont,.cont>main{padding-top:48px}
+@media(max-width:760px){input,select,textarea{font-size:16px!important}.leaflet-bar a,body .ubi-ctrl a,body .off-ctrl a{width:40px;height:40px;line-height:40px}}
+#panel.abierto~#mapa-wrap .asistente-abrir{visibility:hidden}

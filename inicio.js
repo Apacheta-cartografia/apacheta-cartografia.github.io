@@ -1,6 +1,8 @@
 // Portada, redes y formulario de Apacheta.
 {
 const $ = id => document.getElementById(id);
+const PT = document.documentElement.lang.startsWith('pt');
+const tr = (es, pt) => PT ? pt : es;
 
 /* ---------- Redes ---------- */
 const REDES = [
@@ -15,10 +17,10 @@ document.querySelectorAll('[data-redes]').forEach(e => {
 
 // Para sumar un video nuevo: agregarlo arriba y dejar cuatro.
 const REELS = [
-  ['petroleo', 'DhbfBNrTCvJ', 'Vaca Muerta, 2017 y 2026', 'Nueve años de pozos vistos desde el satélite.'],
-  ['pobreza', 'DhMCJXQA5d4', 'Dónde el riesgo de hambre no cambió', 'Los mismos tres departamentos, en 2010 y en 2022.'],
-  ['ansenuza', 'Dg6AmM2oD8C', 'Mar Chiquita perdió 1.000 km² de agua', 'De 5.076 a 4.049 km² entre 2017 y 2026.'],
-  ['valle-de-uco', 'Dgiuo4ZBZGS', 'El Valle de Uco desde el satélite', 'Qué se activó y qué está menos verde que en 2017.'],
+  ['petroleo', 'DhbfBNrTCvJ', tr('Vaca Muerta, 2017 y 2026', 'Vaca Muerta, 2017 e 2026'), tr('Nueve años de pozos vistos desde el satélite.', 'Nove anos de poços vistos do satélite.')],
+  ['pobreza', 'DhMCJXQA5d4', tr('Dónde el riesgo de hambre no cambió', 'Onde o risco de fome não mudou'), tr('Los mismos tres departamentos, en 2010 y en 2022.', 'Os mesmos três departamentos, em 2010 e em 2022.')],
+  ['ansenuza', 'Dg6AmM2oD8C', tr('Mar Chiquita perdió 1.000 km² de agua', 'Mar Chiquita perdeu 1.000 km² de água'), tr('De 5.076 a 4.049 km² entre 2017 y 2026.', 'De 5.076 para 4.049 km² entre 2017 e 2026.')],
+  ['valle-de-uco', 'Dgiuo4ZBZGS', tr('El Valle de Uco desde el satélite', 'O Valle de Uco visto do satélite'), tr('Qué se activó y qué está menos verde que en 2017.', 'O que ficou mais verde e o que ficou menos do que em 2017.')],
 ];
 $('reels').innerHTML = REELS.map(([f, id, t, s]) => `<a href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener"><figure><img src="img/reel-${f}.jpg" alt="" loading="lazy"></figure><b>${t}</b><span>${s}</span></a>`).join('');
 
@@ -55,7 +57,7 @@ function dibujar() {
   const w = Math.round(r.width * e), h = Math.round(r.height * e);
   if (!w) return;
   if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; }
-  const angosto = r.width < 700, z = Math.max(w / AN, h / AL) * (angosto ? 1 : 1.08);
+  const angosto = !+lienzo.parentNode.dataset.abajo, z = Math.max(w / AN, h / AL) * (angosto ? 1 : 1.08);
   const fx = angosto ? 1330 : 1090, fy = 640;
   const x0 = Math.min(0, Math.max(w - AN * z, w / 2 - fx * z)), y0 = Math.min(0, Math.max(h - AL * z, h / 2 - fy * z));
   cx.globalAlpha = 1; cx.fillStyle = '#0A120E'; cx.fillRect(0, 0, w, h);
@@ -84,13 +86,13 @@ function dibujar() {
 
 /* ---------- La apacheta ---------- */
 const PASOS = [
-  { n: 'Pregunta', t: 'Primero, una pregunta', d: '¿Cuánta agua hay alrededor de Clorinda? Sin eso, no hay mapa que sirva.', w: 300, h: 84, x: 180, f: 'url(#t-grilla)' },
-  { n: 'Imagen', t: 'Después, una imagen', d: 'Satélite Sentinel-2, 13 de diciembre de 2026. Todavía no dice nada: hay que medirla.', w: 246, h: 72, x: 172, f: 'url(#t-foto)' },
-  { n: 'Medición', t: 'La medición', d: 'Cada cuadro de 20 metros da un número. Con el corte más flojo hay unas 10.600 hectáreas de agua.', w: 206, h: 66, x: 188, f: 'url(#t-pixel)' },
-  { n: 'Comparación', t: 'La comparación', d: 'En blanco, el agua que ya estaba un mes antes. En celeste, la que se sumó.', w: 160, h: 58, x: 176, f: 'url(#t-doble)' },
-  { n: 'Duda', t: 'Y arriba de todo, la duda', d: 'En amarillo, lo que cambia según el corte: unas 3.000 hectáreas. Lo decimos siempre.', w: 104, h: 48, x: 184, f: '#FFD60A' },
+  { n: tr('Pregunta', 'Pergunta'), t: tr('Primero, una pregunta', 'Primeiro, uma pergunta'), d: tr('¿Cuánta agua hay alrededor de Clorinda? Sin eso, no hay mapa que sirva.', 'Quanta água há em volta de Clorinda? Sem isso, nenhum mapa serve.'), w: 300, h: 84, x: 180, f: 'url(#t-grilla)' },
+  { n: tr('Imagen', 'Imagem'), t: tr('Después, una imagen', 'Depois, uma imagem'), d: tr('Satélite Sentinel-2, 13 de diciembre de 2026. Todavía no dice nada: hay que medirla.', 'Satélite Sentinel-2, 13 de dezembro de 2026. Ainda não diz nada: é preciso medir.'), w: 246, h: 72, x: 172, f: 'url(#t-foto)' },
+  { n: tr('Medición', 'Medição'), t: tr('La medición', 'A medição'), d: tr('Cada cuadro de 20 metros da un número. Con el corte más flojo hay unas 10.600 hectáreas de agua.', 'Cada quadro de 20 metros dá um número. Com o corte mais frouxo há cerca de 10.600 hectares de água.'), w: 206, h: 66, x: 188, f: 'url(#t-pixel)' },
+  { n: tr('Comparación', 'Comparação'), t: tr('La comparación', 'A comparação'), d: tr('En blanco, el agua que ya estaba un mes antes. En celeste, la que se sumó.', 'Em branco, a água que já estava ali um mês antes. Em azul-claro, a que se somou.'), w: 160, h: 58, x: 176, f: 'url(#t-doble)' },
+  { n: tr('Duda', 'Dúvida'), t: tr('Y arriba de todo, la duda', 'E em cima de tudo, a dúvida'), d: tr('En amarillo, lo que cambia según el corte: unas 3.000 hectáreas. Lo decimos siempre.', 'Em amarelo, o que muda conforme o corte: cerca de 3.000 hectares. Sempre dizemos isso.'), w: 104, h: 48, x: 184, f: '#FFD60A' },
 ];
-const MALA = { t: '¿Y un dato sin fuente?', d: 'No se sostiene. Afuera.', w: 190, h: 60, x: 178, f: '#B9C4BE' };
+const MALA = { t: tr('¿Y un dato sin fuente?', 'E um dado sem fonte?'), d: tr('No se sostiene. Afuera.', 'Não se sustenta. Fora.'), w: 190, h: 60, x: 178, f: '#B9C4BE' };
 const PISO = 440;
 let y = PISO;
 for (const p of PASOS) { p.y = y - p.h / 2 + 3; y -= p.h - 5; }
@@ -122,7 +124,7 @@ svg.innerHTML = `<defs>
 <pattern id="t-foto" width="250" height="142" patternUnits="userSpaceOnUse" x="-125" y="-71"><rect width="250" height="142" fill="#96B2A0"/><image href="img/clorinda-base.jpg" x="-395" y="-80" width="640" height="364"/><rect width="250" height="142" fill="#C9DDD1" opacity=".22"/></pattern>
 <pattern id="t-pixel" width="48" height="36" patternUnits="userSpaceOnUse"><rect width="48" height="36" fill="#78E1EB"/><path d="M0 0h12v12H0zM24 12h12v12H24zM12 24h12v12H12zM36 0h12v12H36z" fill="#3E9AA6"/><path d="M12 0h12v12H12zM36 24h12v12H36z" fill="#B4F1F6"/></pattern>
 <pattern id="t-doble" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="28" height="28" fill="#D6E4DC"/><rect width="14" height="28" fill="#78E1EB"/></pattern>
-</defs>` + PASOS.map((p, i) => dibPiedra(p, i, i === 4 ? '<text y="13" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="36" fill="#0A120E">?</text>' : '')).join('') + dibPiedra(MALA, 9, '<text y="11" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="31" fill="#0A120E">¡RÉCORD!</text>');
+</defs>` + PASOS.map((p, i) => dibPiedra(p, i, i === 4 ? '<text y="13" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="36" fill="#0A120E">?</text>' : '')).join('') + dibPiedra(MALA, 9, '<text y="11" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="31" fill="#0A120E">' + tr('¡RÉCORD!', 'RECORDE!') + '</text>');
 const nodo = i => $('piedra-' + i);
 const poner = (i, dx, y, rot, op = 1) => { const n = nodo(i), p = i === 9 ? MALA : PASOS[i]; n.setAttribute('transform', `translate(${p.x + dx} ${y}) rotate(${rot})`); n.setAttribute('opacity', op); };
 
@@ -132,7 +134,7 @@ const CAIDA = .55, quieto = matchMedia('(prefers-reduced-motion: reduce)');
 let inicio = 0, corriendo = false, actual = null, toque = -9;
 const vaiven = t => t < 0 || t > 1.3 ? 0 : Math.sin(t * 17) * Math.exp(-t * 4.2);
 
-$('pasos').innerHTML = PASOS.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false">${p.n}</button>`).join('') + '<button type="button" id="otra-vez">Ver de nuevo</button>';
+$('pasos').innerHTML = PASOS.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false">${p.n}</button>`).join('') + '<button type="button" id="otra-vez">' + tr('Ver de nuevo', 'Ver de novo') + '</button>';
 function contar(i) {
   if (actual === i) return; actual = i;
   const p = i === 9 ? MALA : PASOS[i], r = $('relato'); r.replaceChildren();
@@ -207,6 +209,7 @@ Promise.all([cargar('img/clorinda-base.jpg'), cargar('img/clorinda-indice.png')]
 }).catch(() => { reposo(); contar(4); });
 
 /* ---------- Formulario ---------- */
+if (!PT) { // pt.html tiene su propio formulario
 const CORREO = 'apachetacartografia@gmail.com';
 document.querySelectorAll('.producto').forEach(p => p.querySelector('.comprar').addEventListener('click', () => {
   $('tipo').value = 'Compra de mapa impreso';
@@ -222,4 +225,5 @@ $('form-contacto').addEventListener('submit', e => {
   location.href = `mailto:${CORREO}?subject=${encodeURIComponent('Consulta: ' + f.tipo.value)}&body=${encodeURIComponent(cuerpo)}`;
   $('aviso').hidden = false;
 });
+}
 }

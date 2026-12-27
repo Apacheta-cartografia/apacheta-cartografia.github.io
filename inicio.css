@@ -96,11 +96,13 @@ footer{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-cont
   .tablero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pasos{grid-column:1/-1;display:flex;flex-wrap:wrap}
   .herramientas,.alta{grid-template-columns:minmax(0,1fr)}.alta img{height:520px}
 }
-@media(max-width:760px){
+@media(max-width:1000px){
   .portada{display:block}.texto{width:auto;margin:0;padding:34px var(--lado) 26px;min-height:0;gap:16px}
-  .escena{position:relative;inset:auto;height:min(58vh,430px)}.escena::after{display:none}
+  .escena{position:relative;inset:auto;height:clamp(320px,58vh,560px)}.escena::after{display:none}
   #apacheta{right:4px;height:72%}
   .tablero{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.relato{min-height:98px}.pasos{gap:0 16px}.pasos button{min-height:40px}
+}
+@media(max-width:760px){
   .preguntas,.laminas,.contacto,.oficios,.tesis,form{grid-template-columns:minmax(0,1fr)}
   #visor,#ruteo,.ancha{grid-template-columns:minmax(0,1fr)}.ancha img{order:0;height:320px}#visor img,#ruteo img{height:280px;min-height:0}
   .reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--lado)*-1);padding:0 var(--lado) 10px;scroll-padding:var(--lado)}.reels a{scroll-snap-align:start}

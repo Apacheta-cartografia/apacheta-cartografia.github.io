@@ -31,8 +31,8 @@
     pob:    ['Población', 'n', null],
     hog:    ['Hogares', 'n', null]
   };
-  var PALETA = ['#F6EFE7', '#EBCFB5', '#D9A07A', '#B8653F', '#7E2F14'];
-  var SIN_DATO = '#D8DAD5';
+  var PALETA = ['#1C342A', '#2D564C', '#42827D', '#5EB4B8', '#96EEF4'];
+  var SIN_DATO = '#59635E';
 
   function formato(clave, v) {
     if (v === null || v === undefined || isNaN(v)) return 's/d';

@@ -270,13 +270,13 @@
     if (modoArea === 'dibujando') {
       verts.push([e.latlng.lat, e.latlng.lng]);
       capaArea.clearLayers();
-      L.polyline(verts, { color: '#16201D', weight: 2, dashArray: '5 4' }).addTo(capaArea);
-      verts.forEach(function (v) { L.circleMarker(v, { radius: 4, color: '#16201D', fillColor: '#fff', fillOpacity: 1, weight: 2 }).addTo(capaArea); });
+      L.polyline(verts, { color: '#FFFFFF', weight: 2, dashArray: '5 4' }).addTo(capaArea);
+      verts.forEach(function (v) { L.circleMarker(v, { radius: 4, color: '#FFFFFF', fillColor: '#0A120E', fillOpacity: 1, weight: 2 }).addTo(capaArea); });
     } else if (modoCirculo) {
       modoCirculo = false; M.map.getContainer().style.cursor = '';
       var km = Math.max(0.1, parseFloat($('km').value) || 1);
       area = { tipo: 'circulo', centro: [e.latlng.lat, e.latlng.lng], km: km };
-      capaArea.clearLayers(); L.circle(e.latlng, { radius: km * 1000, color: '#16201D', weight: 2, fill: false }).addTo(capaArea);
+      capaArea.clearLayers(); L.circle(e.latlng, { radius: km * 1000, color: '#FFFFFF', weight: 2, fill: false }).addTo(capaArea);
       resumenArea();
     }
   });
@@ -284,7 +284,7 @@
     if (verts.length < 3) { $('area-res').innerHTML = '<div class="mensaje">Marcá al menos 3 vértices.</div>'; return; }
     modoArea = null; $('terminar').hidden = true; M.map.getContainer().style.cursor = '';
     area = { tipo: 'poligono', poly: verts.slice() };
-    capaArea.clearLayers(); L.polygon(verts, { color: '#16201D', weight: 2, fill: false }).addTo(capaArea);
+    capaArea.clearLayers(); L.polygon(verts, { color: '#FFFFFF', weight: 2, fill: false }).addTo(capaArea);
     resumenArea();
   });
   function resumenArea() {
@@ -348,7 +348,7 @@
 
   var PUNTOS = [], capaPuntos = L.layerGroup().addTo(M.map);
   function dibujarPuntos(lista, color) {
-    lista.slice(0, 20000).forEach(function (p) { L.circleMarker([p[0], p[1]], { radius: 3.5, color: '#fff', weight: 1, fillColor: color || '#16201D', fillOpacity: .9, pane: 'markerPane' }).addTo(capaPuntos); });
+    lista.slice(0, 20000).forEach(function (p) { L.circleMarker([p[0], p[1]], { radius: 3.5, color: '#fff', weight: 1, fillColor: color || '#FFD60A', fillOpacity: .9, pane: 'markerPane' }).addTo(capaPuntos); });
   }
   function enRadio(pt, f) {
     var b = f._bb; if (pt[1] < b[0] || pt[1] > b[2] || pt[0] < b[1] || pt[0] > b[3]) return false;

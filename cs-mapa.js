@@ -8,11 +8,11 @@
     var map = L.map(o.contenedor || 'mapa', { preferCanvas: true, zoomControl: true }).setView([-38.5, -64], 4);
     var lienzo = L.canvas({ padding: 0.3 });
     var esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-    L.tileLayer(esri + 'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    L.tileLayer(esri + 'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       attribution: 'Base: Esri, HERE, Garmin, © OpenStreetMap', maxZoom: 16
     }).addTo(map);
     map.createPane('etiquetas'); map.getPane('etiquetas').style.zIndex = 450; map.getPane('etiquetas').style.pointerEvents = 'none';
-    L.tileLayer(esri + 'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { pane: 'etiquetas', maxZoom: 16 }).addTo(map);
+    L.tileLayer(esri + 'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { pane: 'etiquetas', maxZoom: 16 }).addTo(map);
     map.attributionControl.addAttribution('Datos: INDEC Censo 2022 · radios: CONICET (CC-BY 4.0)');
 
     var estado = { variable: o.variable || 'nbi', nivel: 'pais', prov: null, deptos: null, radios: null, capa: null, cortes: [], resaltado: null, valorDe: null };
@@ -31,7 +31,7 @@
     }
 
     function estilo(f) {
-      return { renderer: lienzo, color: estado.nivel === 'pais' ? '#ffffff' : 'rgba(255,255,255,.6)', weight: estado.nivel === 'pais' ? 0.6 : 0.3,
+      return { renderer: lienzo, color: estado.nivel === 'pais' ? '#0A120E' : 'rgba(10,18,14,.6)', weight: estado.nivel === 'pais' ? 0.6 : 0.3,
         fillColor: o.colorDe ? o.colorDe(f, estado) : CS.colorDe(valor(f), estado.cortes), fillOpacity: 0.85 };
     }
 
@@ -86,7 +86,7 @@
     function resaltar(l) {
       if (estado.resaltado) estado.capa.resetStyle(estado.resaltado);
       estado.resaltado = l;
-      if (l) { l.setStyle({ color: '#16201D', weight: 2.5 }); l.bringToFront && l.bringToFront(); }
+      if (l) { l.setStyle({ color: '#FFFFFF', weight: 2.5 }); l.bringToFront && l.bringToFront(); }
     }
 
     function nombreDepto(codRadio) {
